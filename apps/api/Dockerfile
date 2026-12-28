@@ -47,4 +47,4 @@ USER node
 
 EXPOSE 3000
 
-CMD ["sh", "-c", "npx prisma db push --skip-generate --accept-data-loss || true; node dist/prisma/seed-rbac.js || true; exec node dist/src/main.js"]
+CMD ["sh", "-c", "npx prisma db push --skip-generate || true; node dist/prisma/seed-rbac.js || true; exec node dist/src/main.js"]

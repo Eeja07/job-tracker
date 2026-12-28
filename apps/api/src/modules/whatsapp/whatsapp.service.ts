@@ -85,15 +85,10 @@ export class WhatsappService {
   }
 
   private async getNotificationPhones(userId: string): Promise<string[]> {
-    const configuredPhones = this.parsePhoneList(
+    // An empty list disables WA notifications
+    return this.parsePhoneList(
       process.env.WA_NOTIFICATION_PHONES || process.env.WA_NOTIFICATION_PHONE,
     );
-    if (configuredPhones.length > 0) {
-      return configuredPhones;
-    }
-
-    // Default to user's personal number for HR email notifications
-    return ['6281288092766'];
   }
 
   async notifyEmailNotification(userId: string, title: string, body: string): Promise<void> {
@@ -118,7 +113,7 @@ export class WhatsappService {
 
     const normalizedFrom = this.normalizePhone(from);
     const adminPhones = this.parsePhoneList(
-      process.env.WA_NOTIFICATION_PHONES || process.env.WA_NOTIFICATION_PHONE || '6281288092766',
+      process.env.WA_NOTIFICATION_PHONES || process.env.WA_NOTIFICATION_PHONE,
     );
     const isAdmin = adminPhones.includes(normalizedFrom);
     if (!isAdmin) {
