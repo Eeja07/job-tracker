@@ -58,10 +58,9 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
       maxRetriesPerRequest: 3,
       enableOfflineQueue: false,
       retryStrategy: (times: number) => {
-        if (times > 3) {
-          return null; // Stop retrying after 3 attempts
-        }
-        return Math.min(times * 200, 1000);
+        // Never give up: a Redis restart must not disable the cache for good.
+        // Commands still fail fast through maxRetriesPerRequest.
+        return Math.min(times * 200, 2000);
       },
     };
 

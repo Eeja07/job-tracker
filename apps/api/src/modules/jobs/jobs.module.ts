@@ -27,7 +27,8 @@ import { RepositoriesModule } from '../../repositories/repositories.module';
           tls: configService.get<boolean>('REDIS_TLS') ? {} : undefined,
           connectTimeout: 2000,
           maxRetriesPerRequest: null,
-          enableOfflineQueue: false,
+          // Keep ioredis' offline queue on: workers reconnect regularly, and
+          // without it every command sent meanwhile throws and gets logged.
         },
         defaultJobOptions: {
           attempts: 5,
